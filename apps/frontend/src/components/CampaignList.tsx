@@ -54,18 +54,11 @@ const CampaignList: React.FC<CampaignListProps> = ({ onUpdate }) => {
 		}
 	};
 
-	const handleDownloadCsv = async (campaignId: string) => {
+	const handleDownloadCsv = (campaignId: string) => {
 		try {
-			const blob = await voucherApi.downloadVouchersCsv(campaignId);
-			const url = window.URL.createObjectURL(blob);
-			const a = document.createElement("a");
-			a.href = url;
-			a.download = `vouchers-${campaignId}.csv`;
-			document.body.appendChild(a);
-			a.click();
-			window.URL.revokeObjectURL(url);
-			document.body.removeChild(a);
-		} catch {
+			voucherApi.downloadVouchersCsv(campaignId);
+		} catch (error) {
+			console.error("Download failed:", error);
 			alert("Failed to download CSV");
 		}
 	};

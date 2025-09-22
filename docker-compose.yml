@@ -1,4 +1,16 @@
 services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: voucher_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - voucher-network
   backend:
     build:
       context: ./apps/backend
@@ -8,6 +20,15 @@ services:
     environment:
       - NODE_ENV=development
       - PORT=3000
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_NAME=voucher_db
+    depends_on:
+      - postgres
+    networks:
+      - voucher-network
 
   frontend:
     build:
@@ -19,3 +40,11 @@ services:
       - backend
     environment:
       - REACT_APP_API_URL=http://backend:3000
+    networks:
+      - voucher-network
+
+volumes:
+  postgres_data:
+
+networks:
+  voucher-network:

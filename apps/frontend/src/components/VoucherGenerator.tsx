@@ -54,7 +54,7 @@ export const VoucherGenerator: React.FC<VoucherGeneratorProps> = ({
 
 	const handleKeyDown = (e: React.KeyboardEvent) => {
 		if (e.key === "Enter" && e.target instanceof HTMLInputElement) {
-			e.preventDefault(); // Prevent form submission on Enter
+			e.preventDefault();
 		}
 	};
 

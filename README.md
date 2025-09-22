@@ -1,6 +1,7 @@
 # Manage Voucher Campaign
 
-A minimal TypeScript/Express backend for managing voucher campaigns using inmemory storage.
+**Note: This project now uses PostgreSQL for voucher storage instead of in-memory storage.**
+A minimal TypeScript/Express backend for managing voucher campaigns using PostgreSQL database.
 
 Structure highlights:
 
@@ -64,7 +65,7 @@ manage-voucher-campaign/
 - GET /campaigns/:id/vouchers?page=1&pageSize=100
 - GET /campaigns/:id/vouchers.csv
 
-Voucher code format: PREFIX-XXXXXX (6 uppercase letters). Codes are unique globally across all campaigns.
+Voucher code format: PREFIX-XXXXXX (6 characters). Codes are unique globally across all campaigns.
 
 ### Curl examples
 

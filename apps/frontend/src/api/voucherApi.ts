@@ -83,12 +83,9 @@ const voucherApi = {
 		}
 	},
 
-	downloadVouchersCsv: async (campaignId: string): Promise<Blob> => {
+	downloadVouchersCsv: async (campaignId: string): Promise<void> => {
 		try {
-			const response = await api.get(`/campaigns/${campaignId}/vouchers.csv`, {
-				responseType: "blob",
-			});
-			return response.data;
+			window.open(`${API_URL}/campaigns/${campaignId}/vouchers.csv`);
 		} catch (error) {
 			console.error(
 				`Error downloading vouchers CSV for campaign ${campaignId}:`,
